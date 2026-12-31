@@ -85,6 +85,9 @@ def sync_release(release, dry):
                     or current["prerelease"] != release["prerelease"]):
         raise ValueError(f"{tag} 已有不同发行说明，保留原版")
     assets = {a["name"]: a for a in release["assets"] if a["name"].lower().endswith((".zip", ".sha256"))}
+    archives = {n for n in assets if n.lower().endswith(".zip")}
+    if not archives or set(assets) != archives | {n + ".sha256" for n in archives}:
+        raise ValueError("等待 ZIP 和对应的 .zip.sha256 文件上传完整")
     files = {}
     for name, asset in assets.items():
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.+-]{0,180}",name):
@@ -139,7 +142,8 @@ def main():
         tags.add(tag)
     print("HEAD", head, "pending", changes, flush=True)
     dry = os.getenv("PREVIEW") == "true"
-    if not dry and not os.getenv("GITEE_TOKEN"):
+    missing_token = not dry and not os.getenv("GITEE_TOKEN")
+    if missing_token:
         print("::warning::Missing GITEE_TOKEN. Preview only.")
         dry = True
     if changes and not dry:
@@ -165,6 +169,8 @@ def main():
             if len(releases) < 100:
                 break
             page += 1
+    if missing_token:
+        raise RuntimeError("仅完成预演，缺少 GITEE_TOKEN")
     print("PREVIEW" if dry else "SYNC OK")
 
 

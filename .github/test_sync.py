@@ -45,6 +45,14 @@ class SyncTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sync.sync_release(source,False)
 
+    def test_incomplete(self):
+        with patch.object(sync, "request", return_value=None) as api:
+            for names in [[], ["demo.zip"], ["demo.zip.sha256"]]:
+                with self.assertRaisesRegex(ValueError, "ZIP"):
+                    sync.sync_release(dict(tag_name="v1.0.0", name="demo", body="demo",
+                                           assets=[dict(name=n) for n in names]), False)
+            self.assertTrue(all(len(call.args) == 1 for call in api.call_args_list))
+
     def test_conflict(self):
         def fake(*args):
             return {"rev-parse":"head","ls-remote":"head refs/heads/main\nother refs/tags/v1.0.0","tag":"v1.0.0"}[args[0]]
