@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skills.local/multi-agent-loop/codex-auto-resume-state-v1.json",
+  "title": "Managed Codex CLI Auto Resume State",
+  "type": "object",
+  "required": [
+    "schema", "run_id", "status", "created_at", "updated_at", "workspace",
+    "session_id", "codex_executable", "launch_mode", "restart_count",
+    "max_restarts", "external_effects", "install_logon_task"
+  ],
+  "properties": {
+    "schema": {"const": "codex-auto-resume-v1"},
+    "run_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["running", "awaiting_review", "blocked", "paused"]},
+    "workspace": {"type": "string", "minLength": 1},
+    "session_id": {"type": ["string", "null"]},
+    "codex_executable": {"type": "string", "minLength": 1},
+    "launch_mode": {"enum": ["start", "resume", "recover"]},
+    "restart_count": {"type": "integer", "minimum": 0},
+    "max_restarts": {"type": "integer", "minimum": 0, "maximum": 20},
+    "install_logon_task": {"type": "boolean"},
+    "logon_task_registered": {"type": "boolean"},
+    "external_effects": {"type": "array"}
+  },
+  "additionalProperties": true
+}

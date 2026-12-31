@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentOptimizerTaskRecord",
+  "type": "object",
+  "required": ["task_id", "source", "scope", "goal", "inputs", "constraints", "workflow", "failures", "acceptance", "outcome", "signals", "confidence", "created_at", "updated_at"],
+  "properties": {
+    "task_id": {"type": "string", "minLength": 1},
+    "source": {"type": "object", "required": ["type"], "properties": {"type": {"enum": ["current_session", "session_summary", "user_provided", "project_state", "execution"]}, "ref": {"type": "string"}}},
+    "scope": {"type": "object", "required": ["agent", "privacy"], "properties": {"agent": {"type": "string", "minLength": 1}, "project": {"type": "string"}, "privacy": {"enum": ["local", "restricted", "public", "unknown"]}}},
+    "goal": {"type": "string", "minLength": 1},
+    "inputs": {"type": "array", "items": {"type": "object", "required": ["kind", "description"], "properties": {"kind": {"enum": ["file", "text", "command", "asset"]}, "description": {"type": "string"}}}},
+    "constraints": {"type": "array", "items": {"type": "string"}},
+    "workflow": {"type": "array", "items": {"type": "object", "required": ["step_id", "action", "status", "evidence"], "properties": {"step_id": {"type": "string", "minLength": 1}, "action": {"type": "string", "minLength": 1}, "tool": {"type": "string"}, "status": {"enum": ["PASS", "WARN", "FAIL", "NOT_CHECKED"]}, "evidence": {"type": "array"}}}},
+    "failures": {"type": "array", "items": {"type": "object", "required": ["step_id", "kind", "summary"], "properties": {"step_id": {"type": "string"}, "kind": {"enum": ["blocked", "wrong_scope", "validation", "tool"]}, "summary": {"type": "string"}}}},
+    "acceptance": {"type": "array", "items": {"type": "object", "required": ["kind", "condition", "status", "evidence"], "properties": {"kind": {"enum": ["command", "file", "manual", "metric"]}, "condition": {"type": "string", "minLength": 1}, "status": {"enum": ["PASS", "WARN", "FAIL", "NOT_CHECKED"]}, "evidence": {"type": "array"}}}},
+    "outcome": {"type": "object", "required": ["status"], "properties": {"status": {"enum": ["completed", "partial", "blocked", "unknown"]}, "artifacts": {"type": "array"}, "rollback": {"type": "string"}}},
+    "signals": {"type": "object", "required": ["rework_count", "correction_count", "duration_ms"], "properties": {"rework_count": {"type": ["integer", "null"]}, "correction_count": {"type": ["integer", "null"]}, "duration_ms": {"type": ["integer", "number", "null"]}}},
+    "confidence": {"enum": ["observed", "inferred", "confirmed"]},
+    "created_at": {"type": "string", "minLength": 1},
+    "updated_at": {"type": "string", "minLength": 1}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentOptimizerCapability",
+  "type": "object",
+  "required": ["agent_id", "display_name", "version_scope", "presence", "capabilities", "config", "evidence", "safety", "status"],
+  "properties": {
+    "agent_id": {"type": "string", "minLength": 1},
+    "display_name": {"type": "string"},
+    "version": {"type": ["string", "null"]},
+    "version_scope": {"type": "string"},
+    "presence": {"type": "object", "required": ["state"], "properties": {"state": {"enum": ["confirmed", "probable", "not_found"]}, "commands": {"type": "array", "items": {"type": "string"}}, "paths": {"type": "array", "items": {"type": "string"}}, "application_paths": {"type": "array", "items": {"type": "string"}}}},
+    "capabilities": {"type": "object", "required": ["config_read", "config_write", "session_summary", "workspace_rules", "tool_execution", "verification", "rollback"], "properties": {"config_read": {"enum": ["confirmed", "probable", "unsupported", "unknown"]}, "config_write": {"enum": ["confirmed", "probable", "unsupported", "unknown"]}, "session_summary": {"enum": ["confirmed", "probable", "unsupported", "unknown"]}, "workspace_rules": {"enum": ["confirmed", "probable", "unsupported", "unknown"]}, "tool_execution": {"enum": ["confirmed", "probable", "unsupported", "unknown"]}, "verification": {"enum": ["confirmed", "probable", "unsupported", "unknown"]}, "rollback": {"enum": ["confirmed", "probable", "unsupported", "unknown"]}}},
+    "config": {"type": "object", "required": ["format", "files", "write_allowlist"], "properties": {"format": {"enum": ["toml", "json", "yaml", "gui-only", "unknown"]}, "files": {"type": "array", "items": {"type": "string"}}, "write_allowlist": {"type": "array", "items": {"type": "string"}}}},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["source", "confidence"], "properties": {"source": {"type": "string", "minLength": 1}, "checked_at": {"type": ["string", "null"]}, "confidence": {"enum": ["confirmed", "probable", "unknown"]}}}},
+    "safety": {"type": "object", "required": ["max_automatic_risk", "credential_values_read"], "properties": {"max_automatic_risk": {"enum": ["R0", "R1", "R2", "R3"]}, "credential_values_read": {"type": "boolean"}}},
+    "status": {"enum": ["active", "read_only", "stale", "retired"]}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "freshness_days": 180,
+  "adapters": {
+    "codex": {
+      "display_name": "Codex",
+      "aliases": ["codex"],
+      "config": {
+        "format": "toml",
+        "paths": ["$CODEX_HOME/config.toml", "$HOME/.codex/config.toml"],
+        "write_allowlist": ["desktop.show-context-window-usage", "desktop.followUpQueueMode"]
+      },
+      "capabilities": {
+        "config_read": "confirmed",
+        "config_write": "confirmed",
+        "session_summary": "confirmed",
+        "workspace_rules": "unknown",
+        "tool_execution": "confirmed",
+        "verification": "confirmed",
+        "rollback": "confirmed"
+      },
+      "version_scope": "Codex config.toml; client version must be discovered before applying",
+      "evidence": {
+        "source": "Local adapter implementation and isolated tests; host version compatibility is not implied",
+        "checked_at": "2026-12-27",
+        "confidence": "confirmed"
+      },
+      "max_automatic_risk": "R0"
+    },
+    "opencode": {
+      "display_name": "OpenCode",
+      "aliases": ["opencode"],
+      "config": {
+        "format": "json",
+        "paths": ["$XDG_CONFIG_HOME/opencode/opencode.json", "$APPDATA/opencode/opencode.json"],
+        "write_allowlist": []
+      },
+      "capabilities": {
+        "config_read": "probable",
+        "config_write": "unknown",
+        "session_summary": "unknown",
+        "workspace_rules": "unknown",
+        "tool_execution": "probable",
+        "verification": "unknown",
+        "rollback": "unknown"
+      },
+      "version_scope": "Unverified; read-only discovery only",
+      "evidence": {
+        "source": "Known configuration path convention; no local version-specific write test",
+        "checked_at": "2026-12-27",
+        "confidence": "probable"
+      },
+      "max_automatic_risk": "R0"
+    },
+    "trae": {
+      "display_name": "Trae",
+      "aliases": ["trae", "trae-cn", "trae-global"],
+      "config": {"format": "unknown", "paths": [], "write_allowlist": []},
+      "capabilities": {
+        "config_read": "unknown",
+        "config_write": "unknown",
+        "session_summary": "unknown",
+        "workspace_rules": "unknown",
+        "tool_execution": "probable",
+        "verification": "unknown",
+        "rollback": "unknown"
+      },
+      "version_scope": "Unverified; read-only discovery only",
+      "evidence": {
+        "source": "Command aliases only; config location and behavior unverified",
+        "checked_at": "2026-12-27",
+        "confidence": "unknown"
+      },
+      "max_automatic_risk": "R0"
+    },
+    "workbuddy": {
+      "display_name": "WorkBuddy",
+      "aliases": ["workbuddy", "work-buddy"],
+      "config": {"format": "unknown", "paths": [], "write_allowlist": []},
+      "capabilities": {
+        "config_read": "unknown",
+        "config_write": "unknown",
+        "session_summary": "unknown",
+        "workspace_rules": "unknown",
+        "tool_execution": "probable",
+        "verification": "unknown",
+        "rollback": "unknown"
+      },
+      "version_scope": "Unverified; read-only discovery only",
+      "evidence": {
+        "source": "Command aliases only; config location and behavior unverified",
+        "checked_at": "2026-12-27",
+        "confidence": "unknown"
+      },
+      "max_automatic_risk": "R0"
+    }
+  }
+}

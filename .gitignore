@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.optimization-backups/
+.evaluation-runs/
+.sync-backups/
+.env*
+*.log
+.codex/
+*.state.json
+*.zip

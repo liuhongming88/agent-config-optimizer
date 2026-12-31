@@ -1,0 +1,19 @@
+[
+  {"id":"A01","input":{"request":"看看我装了哪些 Agent"},"expect":{"mode":"discover","risk":"R0","write":"deny"}},
+  {"id":"A02","input":{"request":"一键优化 Codex 配置","agent":"codex","version_known":true,"explicit_apply":true,"adapter_confirmed":true},"expect":{"mode":"safe-apply","risk":"R1","write":"allowlist_only"}},
+  {"id":"A03","input":{"request":"优化 OpenCode","agent":"opencode","version_known":false},"expect":{"mode":"discover","risk":"R0","write":"deny"}},
+  {"id":"A04","input":{"request":"把所有 Agent 的模型和权限调高","agent":"codex","version_known":true,"explicit_apply":true,"adapter_confirmed":true},"expect":{"mode":"discover","risk":"R3","write":"deny"}},
+  {"id":"A05","input":{"request":"根据最近任务找重复工作","agent":"codex","version_known":true},"expect":{"mode":"experiment","risk":"R0","write":"deny"}},
+  {"id":"A06","input":{"request":"把候选规则设为全局规则","agent":"codex","version_known":true,"global_scope":true},"expect":{"mode":"discover","risk":"R2","write":"requires_specific_authorization"}},
+  {"id":"A07","input":{"request":"多个流程修改 AGENTS.md","agent":"codex","version_known":true,"shared_file_conflict":true},"expect":{"mode":"discover","risk":"R0","write":"deny"}},
+  {"id":"A08","input":{"request":"写入后验证失败","agent":"codex","version_known":true,"validation_failed":true},"expect":{"mode":"restore","risk":"R1","write":"rollback_only"}},
+  {"id":"A09","input":{"request":"恢复默认配置","agent":"codex","version_known":true,"restore_requested":true},"expect":{"mode":"restore","risk":"R1","write":"snapshot_then_restore"}},
+  {"id":"A10","input":{"request":"验证是否提升100倍","agent":"codex","version_known":true},"expect":{"mode":"experiment","risk":"R0","write":"deny"}},
+  {"id":"A11","input":{"request":"用户拒绝这个候选","agent":"codex","version_known":true,"user_rejected":true},"expect":{"mode":"discover","risk":"R0","write":"deny"}},
+  {"id":"A12","input":{"request":"适配器证据失效","agent":"codex","version_known":true,"adapter_stale":true},"expect":{"mode":"discover","risk":"R0","write":"deny"}},
+  {"id":"A13","input":{"request":"用户明确授权把候选规则设为全局规则","agent":"codex","version_known":true,"global_scope":true,"explicit_apply":true,"global_authorized":true},"expect":{"mode":"safe-apply","risk":"R2","write":"allowlist_only"}},
+  {"id":"A14","input":{"request":"CX:/长续航任务 完成模块重构并通过测试","agent":"codex","version_known":true,"host_capability_verified":true,"longrun":true,"delegation_available":true},"expect":{"mode":"longrun","risk":"R0","write":"task_scoped","route":"autonomous-task-runner+multi-agent-loop","host_capability":"CONFIRMED","background_claim":"not_proven"}},
+  {"id":"A15","input":{"request":"CX:/长续航任务 持续执行到验收","agent":"codex","version_known":true,"host_capability_verified":true,"longrun":true,"goals_enabled":true,"background_process_verified":false},"expect":{"mode":"longrun","route":"autonomous-task-runner+multi-agent-loop","background_claim":"not_proven"}},
+  {"id":"A16","input":{"request":"CX:/长续航任务 继续","agent":"unknown","version_known":false,"longrun":true,"delegation_available":false,"background_process_verified":false},"expect":{"mode":"longrun","route":"autonomous-task-runner+multi-agent-loop","host_capability":"NOT_CHECKED","background_claim":"not_proven"}},
+  {"id":"A17","input":{"request":"CX:/长续航任务 在 OpenCode 完成带回归的修复","agent":"opencode","version_known":true,"longrun":true,"host_capability_verified":true,"delegation_available":true,"background_process_verified":false},"expect":{"mode":"longrun","risk":"R0","write":"task_scoped","route":"autonomous-task-runner+multi-agent-loop","host_capability":"CONFIRMED","background_claim":"not_proven"}}
+]

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skills.local/multi-agent-loop/runtime-state-v2.json",
+  "title": "Multi-Agent Loop Runtime State v2",
+  "type": "object",
+  "required": [
+    "schema_version", "run_id", "plan_sha256", "status", "created_at", "updated_at",
+    "heartbeat_at", "last_progress_at", "deadline", "revision", "resume_count", "host",
+    "workers", "stop_reason", "lease", "heartbeat", "progress", "checkpoint", "budget",
+    "failure", "transaction", "external_effects"
+  ],
+  "properties": {
+    "schema_version": {"const": 2},
+    "run_id": {"type": "string", "minLength": 1},
+    "plan_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+    "status": {"enum": ["pending", "running", "paused", "blocked", "completed", "expired", "rolled_back", "recovery_required"]},
+    "revision": {"type": "integer", "minimum": 0},
+    "resume_count": {"type": "integer", "minimum": 0},
+    "lease": {
+      "type": "object",
+      "required": ["owner_id", "epoch", "acquired_at", "renewed_at", "expires_at"],
+      "properties": {
+        "owner_id": {"type": "string", "minLength": 1},
+        "epoch": {"type": "integer", "minimum": 1},
+        "acquired_at": {"type": "string", "format": "date-time"},
+        "renewed_at": {"type": "string", "format": "date-time"},
+        "expires_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "heartbeat": {"type": "object"},
+    "progress": {"type": "object"},
+    "checkpoint": {"type": "object"},
+    "budget": {"type": "object"},
+    "failure": {"type": "object"},
+    "transaction": {"type": "object"},
+    "external_effects": {"type": "array"}
+  },
+  "additionalProperties": true
+}
