@@ -1,0 +1,36 @@
+name: Cross-platform tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Clean install and checksum verification
+        run: python -I scripts/install.py --skills-dir "../smoke test/skills"
+      - name: Verify installed files
+        run: python -I "../smoke test/skills/agent-config-optimizer/scripts/install.py"
+      - run: python scripts/behavior_replay.py
+      - run: python -m unittest discover -s tests
+      - run: python -m unittest discover -s bundled/multi-agent-loop/tests

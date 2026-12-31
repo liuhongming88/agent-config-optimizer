@@ -84,7 +84,9 @@ class RuntimeV2Tests(unittest.TestCase):
             script = Path(folder) / "npm" / "codex.ps1"
             script.parent.mkdir(parents=True)
             script.write_text("# fixture", encoding="utf-8")
-            with patch("runtime.codex_auto_resume.os.name", "nt"), patch.dict("runtime.codex_auto_resume.os.environ", {"APPDATA": str(Path(folder))}), patch("runtime.codex_auto_resume.shutil.which", return_value=None):
+            with patch("runtime.codex_auto_resume.os") as system, patch("runtime.codex_auto_resume.shutil.which", return_value=None):
+                system.name = "nt"
+                system.environ = {"APPDATA": folder}
                 self.assertEqual(_resolve_codex_executable("codex"), str(script))
 
     def test_auto_resume_fails_closed_without_session_or_with_uncertain_effect(self) -> None:
