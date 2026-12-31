@@ -1,0 +1,28 @@
+name: "使用反馈 / Feedback"
+description: "分享体验、兼容性反馈或建议 / Share your experience or suggest improvements"
+title: "[Feedback] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: "请勿提交账号、密钥或私人项目内容。 / Do not share credentials or private project data."
+  - type: input
+    id: environment
+    attributes:
+      label: "系统与宿主 / OS and host"
+  - type: textarea
+    id: goal
+    attributes:
+      label: "你想完成什么？ / What did you want to achieve?"
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: "什么有用，哪里可以改进？ / What worked and what could be better?"
+    validations:
+      required: true
+  - type: textarea
+    id: success
+    attributes:
+      label: "怎样判断改进成功？ / What would success look like?"

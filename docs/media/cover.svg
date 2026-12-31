@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Agent Config Optimizer — Plan, run, verify.">
+<defs>
+<radialGradient id="bg" cx="76%" cy="46%" r="65%"><stop stop-color="#123f49"/><stop offset="1" stop-color="#071421"/></radialGradient>
+<linearGradient id="lid" x2="1" y2="1"><stop stop-color="#52f9cb"/><stop offset=".46" stop-color="#1e9389"/><stop offset="1" stop-color="#103b53"/></linearGradient>
+<linearGradient id="rim"><stop stop-color="#1d6871"/><stop offset=".5" stop-color="#0d3446"/><stop offset="1" stop-color="#081b30"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.25" fill="#78dced" opacity=".19"/></pattern>
+</defs>
+<rect width="1280" height="640" fill="url(#bg)"/><rect x="600" width="680" height="640" fill="url(#dots)"/>
+<g font-family="Consolas,monospace" font-size="21" fill="#6afad1" letter-spacing="3"><text x="77" y="104">&gt;_  AGENT SKILL  /  ACO</text></g>
+<g font-family="Segoe UI,sans-serif" font-size="96" font-weight="700" letter-spacing="-4" fill="#f5faff">
+<text x="70" y="251">Agent Config</text><text x="70" y="358" fill="#66f6cc">Optimizer</text></g>
+<text x="77" y="440" font-family="Segoe UI,sans-serif" font-size="33" fill="#c1d8e5">Plan the work. Verify the result.</text>
+<path d="M78 517H560" stroke="#35606b"/>
+<text x="78" y="562" font-family="Consolas,monospace" font-size="20" fill="#96bbc8" letter-spacing="1.2">SETUP   /   CHECKPOINTS   /   ROLLBACK</text>
+<g transform="translate(948,70)">
+<path d="M0 0V512M-222 116V386M222 116V386" stroke="#75f7e5" stroke-dasharray="4 7" opacity=".65"/>
+<g transform="translate(0,338)">
+ <path d="M-212 0v29q0 9 14 16L-18 135q18 9 36 0L198 45q14-7 14-16V0Z" stroke="#519add" stroke-width="2" fill="url(#rim)"/>
+ <g transform="scale(1,.5) rotate(45)">
+ <rect x="-158" y="-158" width="316" height="316" rx="28" stroke="#519add" stroke-width="3" fill="#122f50"/>
+ <rect x="-139" y="-139" width="278" height="278" rx="19" stroke="#519add" stroke-width="2" opacity=".55" fill="none"/></g>
+ <path d="M-164 47l27 13m9 4 6 3" stroke="#519add" stroke-width="6" stroke-linecap="round"/>
+ <path d="M75 92l80-40" stroke="#519add" stroke-width="4" stroke-linecap="round"/></g>
+<g transform="translate(0,244)">
+ <path d="M-212 0v29q0 9 14 16L-18 135q18 9 36 0L198 45q14-7 14-16V0Z" stroke="#4ccfe0" stroke-width="2" fill="url(#rim)"/>
+ <g transform="scale(1,.5) rotate(45)">
+ <rect x="-158" y="-158" width="316" height="316" rx="28" stroke="#4ccfe0" stroke-width="3" fill="#135265"/>
+ <rect x="-139" y="-139" width="278" height="278" rx="19" stroke="#4ccfe0" stroke-width="2" opacity=".55" fill="none"/></g>
+ <path d="M-164 47l27 13m9 4 6 3" stroke="#4ccfe0" stroke-width="6" stroke-linecap="round"/>
+ <path d="M75 92l80-40" stroke="#4ccfe0" stroke-width="4" stroke-linecap="round"/></g>
+<g transform="translate(0,150)">
+ <path d="M-212 0v29q0 9 14 16L-18 135q18 9 36 0L198 45q14-7 14-16V0Z" stroke="#90ffe2" stroke-width="2" fill="url(#rim)"/>
+ <g transform="scale(1,.5) rotate(45)">
+ <rect x="-158" y="-158" width="316" height="316" rx="28" stroke="#90ffe2" stroke-width="3" fill="url(#lid)"/>
+ <rect x="-139" y="-139" width="278" height="278" rx="19" stroke="#90ffe2" stroke-width="2" opacity=".55" fill="none"/></g>
+ <path d="M-164 47l27 13m9 4 6 3" stroke="#90ffe2" stroke-width="6" stroke-linecap="round"/>
+ <path d="M75 92l80-40" stroke="#90ffe2" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M-78 1l55 30L81-26" stroke="#062536" stroke-width="27" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 158)"/>
+<path d="M-78 1l55 30L81-26" stroke="#effff8" stroke-width="27" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 146)"/>
+<g fill="#75f7e5"><circle r="5"/><circle cy="512" r="5"/><circle cx="-222" cy="116" r="5"/><circle cx="222" cy="116" r="5"/></g></g></svg>

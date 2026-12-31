@@ -1,56 +1,76 @@
+![Agent Config Optimizer — Plan the work. Verify the result.](docs/media/cover.png)
+
+[![CI](https://github.com/liuhongming88/agent-config-optimizer/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/liuhongming88/agent-config-optimizer/actions/workflows/test.yml)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-2563a3)](scripts/install.py)
+[![MIT](https://img.shields.io/badge/License-MIT-107562)](LICENSE)
+
+**简体中文** · [English](README.en.md) · [安装](#安装) · [查看演示](#实际演示) · [提交反馈](https://github.com/liuhongming88/agent-config-optimizer/issues/new?template=feedback.yml)
+
 # Agent Config Optimizer
 
-用中文告诉 AI 助手你想完成什么。它会检查本机环境，把目标拆成可验证的步骤，在授权范围内执行，并说明哪些步骤通过、哪些还需要处理。
+让 AI 编程助手把一句需求变成可检查的结果。它先识别机器上已有的工具和配置，再按任务补依赖、运行检查、记录证据。配置变更前保留快照，便于验证失败时恢复。
 
-适合第一次配置开发环境、经常重复安装工具、需要管理多步任务的用户。技能包含 Markdown 工作流、Python 脚本和 Windows 受管任务入口。无需购买额外服务来运行本地检查。
-
-## 先试一句
-
-> 先看看我电脑上有哪些 AI 助手，列出版本和配置位置，只读检查。
-
-> 帮我安装 WorkBuddy 国内版，已有就复用，检查能不能打开。
-
-> 把这个 Python 项目跑起来。按锁文件创建独立环境，装好依赖，运行测试，保留原环境。
-
-> 按我的目标设计方案，列出风险和验收条件，先不修改文件。
-
-> 持续执行到验收完成。逐项列出测试结果、未完成项和恢复位置。
-
-这些是聊天请求。先通过宿主的技能列表选择 agent-config-optimizer，再输入需求。自动触发和快捷语法取决于宿主。
-
-## 能做什么
-
-| 功能 | 实际行为 | 边界 |
-|---|---|---|
-| 环境发现 | 查找 Codex、OpenCode、Trae、WorkBuddy 的安装与配置线索 | 未确认的格式保持只读 |
-| 软件安装 | 查重、核实产品和发布者、按精确 ID 安装、复查版本和启动状态 | Windows 有 WinGet 脚本，其他渠道由宿主依照厂商说明处理 |
-| 依赖与本地部署 | 根据项目版本和锁文件选择 Python、Node 等工具链，隔离环境，构建和测试 | 需要宿主允许执行命令，未知构建脚本先核查 |
-| 配置备份与恢复 | 校验 TOML，按白名单调整上下文用量显示和后续消息模式，支持快照恢复 | 不默认更改模型、认证、审批或沙箱 |
-| 故障排查 | 区分 Codex 断链、反复重连、模型不可用等症状，按原路径复查 | 远端服务故障可能需要等待服务恢复 |
-| 意图规划与智能验收 | 从目标生成检查项，优先检查高风险项，把历史失败转成回归项 | 生成的检查项要实际验证，不能仅凭计划判定成功 |
-| 多步任务与续接 | 记录检查点、未完成项和证据，支持受管 Codex CLI 的有限重试 | 普通 GUI 对话无法事后接管，重启后自动恢复需另行部署和实测 |
-| 重复工作优化 | 对授权范围内的会话摘要做脱敏分析，找出重复任务并试跑候选流程 | 不自动把个人数据或候选规则发布到全局 |
+> **从只读检查开始**　“看看这台电脑有哪些 AI 助手，列出配置位置和无法确认的项目，先不要改文件。”
 
 ## 安装
 
-1. 从可信发布页下载 ZIP。对照发布页单独提供的 SHA-256，解压到普通目录。进入包含 SKILL.md、SHA256SUMS 和 scripts 的那一层。
-2. 准备 Python 3.11 或更高版本，核心脚本只用标准库。Windows 可用 py -3 或 python.exe 的完整路径。遇到 Microsoft Store 占位符时先核实解释器。下列命令中的 python 可换成实际解释器。
-3. 先检查，再安装到宿主实际读取的一个技能目录。以使用 ~/.agents/skills 的客户端为例。
+需要 Git 和 Python 3.11+，核心脚本仅依赖标准库。在一个**可写、没有 aco-source 子目录**的位置运行一条命令。命令拉取当前 main，并安装到 ~/.agents/skills。请先确认你的助手会扫描这个目录。若只读取 ~/.codex/skills，替换最后的路径即可，两个位置选一个。
+
+**Windows · PowerShell**
+
+~~~powershell
+git clone --depth 1 https://github.com/liuhongming88/agent-config-optimizer.git aco-source; if ($LASTEXITCODE -eq 0) { python -I ./aco-source/scripts/install.py --skills-dir "~/.agents/skills" }
+~~~
+
+**macOS / Linux · Bash 或 Zsh**
 
 ~~~sh
-python --version
+git clone --depth 1 https://github.com/liuhongming88/agent-config-optimizer.git aco-source && python3 -I ./aco-source/scripts/install.py --skills-dir ~/.agents/skills
+~~~
+
+看到 `INSTALLED` 后，重新加载技能或新建对话，在宿主技能列表中选择 `agent-config-optimizer`。安装器不会覆盖已有技能、注册后台任务或更改模型。若 Windows 的 python 打开 Microsoft Store，请先运行 `python --version` 确认解释器，可替换为可用的 `py -3` 或 `& "完整的 python.exe 路径"`。
+
+<details>
+<summary>离线安装、更新与卸载</summary>
+
+从 [Releases](https://github.com/liuhongming88/agent-config-optimizer/releases) 下载指定版本的安装 ZIP 和对应校验文件。先对照发布页核对压缩包 SHA-256，再解压进入包含 SKILL.md 的目录。已发布的 beta 版本与 main 内容可能不同。
+
+~~~sh
 python -I scripts/install.py
 python -I scripts/install.py --skills-dir "~/.agents/skills"
 ~~~
 
-如果你的宿主只扫描 ~/.codex/skills，将上一条命令的目标改成该目录。不要在多个扫描目录重复安装同名副本。安装器只复制清单内的文件和清单本身，不改系统配置、不下载依赖、不注册后台任务。校验值只能发现内容变化，不能替代发布者身份验证。
+第一条只校验文件。校验清单能发现内容变化，不能代替来源核验。升级前停止受管任务，将旧技能移到扫描目录之外并保留备份。用新目录安装；回退时移走新版、放回旧版。卸载只需移出技能目录，之前装过的软件或另行注册的任务需单独管理。
 
-4. 重新加载技能或新建会话，检查技能名，再尝试上面的只读请求。安装成功只表示文件就位。
-5. 更新前将旧目录完整备份到技能扫描路径之外，确认没有受管任务在运行，再移走旧目录并安装。安装器会拒绝覆盖。回退时移走新版，放回原目录。卸载技能不会撤销已经安装的软件、配置或另行授权的计划任务。
+</details>
 
-## 验收和排错
+## 实际演示
 
-在解压后的根目录运行。前两条只检查发行文件和预设行为，后两条在隔离目录里测试配置、恢复和任务编排。
+![终端回放：核验清单，安装到临时目录，注入验证失败并确认配置回滚](docs/media/demo.gif)
+
+动图由 Windows 上的真实命令输出重绘，缩短了等待时间，临时目录显示为 `./demo`。演示在隔离目录注入失败，检查能否恢复原配置，不会改动个人设置。
+
+## 可以交给它什么任务
+
+| 你可以这样说 | 它会做什么 | 如何验收 |
+|---|---|---|
+| 帮我安装 WorkBuddy 国内版，已有就复用 | 核对厂商、系统、版本和安装记录，按需安装 | 检查版本和主窗口，未验证项单列 |
+| 按锁文件把这个项目跑起来 | 识别 Python、Node 等工具链，隔离依赖，按项目说明构建 | 运行测试或本机健康检查 |
+| 一键优化 Codex 配置 | 检查 TOML，仅对已核实的白名单选项实施可逆修改 | 核对变更值、快照与回滚结果 |
+| 排查 Codex 反复重连 | 区分客户端、网络和服务端症状 | 按原操作路径复查，保留未解决项 |
+| 持续执行到验收完成 | 拆解目标、记录检查点，按宿主能力安排串行或并行任务 | 列出每项通过证据、阻塞和下一步 |
+| 从我授权的摘要里找重复工作 | 脱敏后提炼候选流程，先小范围试跑 | 比较耗时、返工与失败记录 |
+
+## 支持范围与安全边界
+
+- **跨平台脚本**　[自动化测试](https://github.com/liuhongming88/agent-config-optimizer/actions/workflows/test.yml) 覆盖 Windows、macOS、Linux，分别运行 Python 3.11 和 3.13。部分测试仅适用于 Windows。客户端能否自动加载、启动和登录需在目标机器另验。
+- **助手与安装**　Codex 有配置白名单。OpenCode、Trae、WorkBuddy 先发现再判断支持范围。WinGet 提供精确包安装脚本，其他平台按厂商说明和宿主能力处理。不可用的中文界面不会用中文回答代替验收。
+- **任务恢复**　内置 [multi-agent-loop](bundled/multi-agent-loop/SKILL.md) 和恢复工具。普通 GUI 对话无法事后自动接管。[受管 CLI](bundled/multi-agent-loop/references/persistent-runner.md) 的自动重试有次数上限。持续后台运行、登录任务和真实机器重启恢复需单独授权和验证。
+- **权限**　“自动执行”不会放宽审批。付款、提权、生产部署和外发需要明确授权。请勿在公开 Issue 中粘贴密钥、配置原文或私人对话。
+
+## 本地验收
+
+在源码根目录运行，macOS / Linux 可将 python 换成 python3。
 
 ~~~sh
 python -I scripts/install.py
@@ -59,18 +79,6 @@ python -m unittest discover -s tests
 python -m unittest discover -s bundled/multi-agent-loop/tests
 ~~~
 
-| 现象 | 处理 |
-|---|---|
-| 提示缺文件或摘要不一致 | 重新获取完整发行包，不单独复制 SKILL.md 或混合新旧目录 |
-| 插件列表找不到技能 | 确认扫描目录、目录层级和名称，检查是否有重复副本 |
-| WinGet 无法连接或返回授权提示 | 先检查软件源和系统提示，不自动接受协议或重复安装 |
-| Codex 中文版需求 | 优先确认官方客户端语言选项，验收时检查实际菜单，中文回答不能证明菜单中文化 |
-| PowerShell 无法运行 | 检查当前策略、已批准的 PowerShell、Codex CLI 和 Python 路径。启动脚本支持 -PythonPath，不要降低系统安全策略 |
+[报告故障](https://github.com/liuhongming88/agent-config-optimizer/issues/new?template=bug.yml) · [体验反馈](https://github.com/liuhongming88/agent-config-optimizer/issues/new?template=feedback.yml) · [历史发布记录](RELEASE.md)
 
-Windows 受管启动入口见 [长任务说明](bundled/multi-agent-loop/references/persistent-runner.md)。并行委派依赖实际宿主能力。独立 cx 与 autonomous-task-runner 可选，包内含 multi-agent-loop 与配置恢复工具。登录任务默认关闭，启用前需明确授权。仅使用自己创建并核实的本地状态和快照。
-
-## 发布验证范围
-
-Windows 上验证了空用户目录、含空格和中文的安装路径、重复安装保护、损坏文件拦截、配置回放、模拟 CLI 中断和原会话续接。发布验收不对用户已有软件执行重装。macOS、Linux、其他助手客户端的自动加载、真实机器重启、第三方安装向导及全部软件兼容性尚未逐项实测。请先在隔离环境试用。
-
-反馈问题请附系统、宿主版本、Python 版本、复现步骤和脱敏后的错误摘要。请勿提交认证文件、密钥、原始对话或私人配置。
+[MIT 许可证](LICENSE) · 允许商用、修改及分发，须保留版权与许可声明。软件按现状提供，不附担保。

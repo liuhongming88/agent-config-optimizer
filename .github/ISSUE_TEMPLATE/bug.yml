@@ -1,0 +1,48 @@
+name: "故障报告 / Bug report"
+description: "安装失败、行为异常或回归 / Installation errors, unexpected behavior or regressions"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "这是公开页面。请移除令牌、密钥、私人路径和会话原文。 / This is public. Redact tokens, private paths and conversations."
+  - type: input
+    id: release
+    attributes:
+      label: "技能版本或提交 / Version or commit"
+      placeholder: "v0.9.0-beta"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: "系统、宿主及 Python 版本 / OS, host and Python versions"
+      placeholder: "Windows 11, Codex CLI …, Python 3.12"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "故障环节 / Area"
+      options:
+        - "安装与升级 / Installation"
+        - "配置与回滚 / Config and rollback"
+        - "依赖与软件 / Dependencies and apps"
+        - "长任务与续跑 / Recovery"
+        - "其他 / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "最小复现步骤 / Steps to reproduce"
+      description: "请注明安装方式和输入的指令。 / Include the installation method and request."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "预期与实际结果 / Expected and actual results"
+      description: "仅附脱敏错误摘要。 / Include only sanitized errors."
+    validations:
+      required: true
